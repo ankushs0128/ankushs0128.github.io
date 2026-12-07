@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Small Language Models: Using 3.8B Phi-3 and 8B Llama-3 Models on a PC and Raspberry Pi: A More Sustainable Option?",
+  "subtitle": "Small Language Models",
+  "url": "https://ankushs.substack.com/p/small-language-models-using-38b-phi",
+  "date": "2024-06-05",
+  "minutes": 1,
+  "image": "img/writing/small-language-models-using-38b-phi.jpg"
+ },
+ {
+  "title": "The Environmental Footprint of AI/ML Data Centers",
+  "subtitle": "Overview Of Sustainable Data Storage",
+  "url": "https://ankushs.substack.com/p/the-environmental-footprint-of-aiml",
+  "date": "2023-05-30",
+  "minutes": 3,
+  "image": "img/writing/the-environmental-footprint-of-aiml.jpg"
+ },
+ {
+  "title": "Artificial Intelligence Usage : its impact on Climate Change Sustainability",
+  "subtitle": "High Performance Computing Cost",
+  "url": "https://ankushs.substack.com/p/artificial-intelligence-usage-its",
+  "date": "2023-05-24",
+  "minutes": 3,
+  "image": "img/writing/artificial-intelligence-usage-its.jpg"
+ },
+ {
+  "title": "Environmental impact of AI and machine learning technologies",
+  "subtitle": "Energy consumption and carbon footprint associated with training and running AI models",
+  "url": "https://ankushs.substack.com/p/environmental-impact-of-ai-and-machine",
+  "date": "2023-05-16",
+  "minutes": 2,
+  "image": "img/writing/environmental-impact-of-ai-and-machine.jpg"
+ },
+ {
+  "title": "Sustainability in AI/ML biomedicine",
+  "subtitle": "Sustainable Coding and analysis on Ai/ML Biomedical data",
+  "url": "https://ankushs.substack.com/p/sustainability-in-aiml-biomedicine",
+  "date": "2023-05-09",
+  "minutes": 4,
+  "image": "img/writing/sustainability-in-aiml-biomedicine.jpg"
+ }
+]
