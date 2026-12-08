@@ -416,6 +416,29 @@ a.pub__title:hover { color: var(--pink-soft); }
 @keyframes rtdraw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .js .roots__map .rt-route--roots, .js .roots__map.is-in .rt-route--roots { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; } }
 .roots__map figcaption { margin-top: 10px; font: 12px/1.5 var(--mono); color: var(--dim); }
+.rt-badge circle { fill: var(--bg); stroke-width: 2; transition: fill .25s; }
+.rt-badge--roots circle { stroke: var(--pink); }
+.rt-badge--career circle { stroke: var(--cyan); }
+.roots__svg .rt-badge text { font: 600 13px/1 var(--mono); letter-spacing: 0; fill: #fff; stroke: none; text-anchor: middle; dominant-baseline: central; }
+.rt-badge.is-on circle { fill: var(--pink); }
+.rt-badge--career.is-on circle { fill: var(--cyan); }
+.rt-badge--career.is-on text { fill: var(--bg); }
+.js .roots__map .rt-badge { opacity: 0; transition: opacity .5s 2.6s, fill .25s; }
+.js .roots__map.is-in .rt-badge { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .js .roots__map .rt-badge { opacity: 1; transition: none; } }
+.roots__legend {
+  list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); grid-auto-flow: column; gap: 7px 20px;
+  font-size: 13px; line-height: 1.4; color: var(--muted);
+}
+.roots__legend li { display: flex; align-items: flex-start; gap: 9px; transition: color .2s; }
+.roots__legend b { font: 600 12px/1 var(--mono); color: var(--ink); margin-right: 3px; }
+.roots__why { color: var(--dim); }
+.roots__num { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--pink); border-radius: 50%; font: 600 10.5px/1 var(--mono); color: #fff; transition: background .2s; }
+.roots__key--career .roots__num { border-color: var(--cyan); }
+.roots__legend li.is-on { color: #fff; }
+.roots__legend li.is-on .roots__num { background: var(--pink); }
+.roots__legend .roots__key--career.is-on .roots__num { background: var(--cyan); color: var(--bg); }
 .roots__story { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: rt; }
 .roots__story li {
   position: relative; padding: 16px 18px 17px 54px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel);
@@ -485,6 +508,8 @@ a.pub__title:hover { color: var(--pink-soft); }
   .job--wide h3 { font-size: 19px; }
   .roots__svg text { font-size: 30px; stroke-width: 8px; }
   .rt-node--career text, .rt-node--small text, .roots__svg .rt-inset__label { display: none; }
+  .rt-badge__in { transform: scale(1.15); }
+  .roots__legend { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
   .roots__story li { padding-left: 46px; }
   .roots__story li::before { left: 14px; }
   .lightbox figure { max-width: calc(100vw - 24px); }
