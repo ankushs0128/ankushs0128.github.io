@@ -392,10 +392,9 @@ a.pub__title:hover { color: var(--pink-soft); }
 .roots__svg { position: absolute; left: 14px; top: 14px; width: calc(100% - 28px); height: auto; overflow: visible; }
 .roots__svg text { font: 500 17px var(--mono); letter-spacing: .03em; fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
 .rt-route { fill: none; stroke-linecap: round; }
-.rt-route--roots { stroke: url(#rtGrad); stroke-width: 3; filter: drop-shadow(0 0 6px rgba(255, 0, 119, .7)); }
+.rt-route--roots { stroke: url(#rtGrad); stroke-width: 2.5; stroke-opacity: .5; }
 .rt-route--career { stroke: var(--cyan); stroke-opacity: .5; stroke-width: 2; stroke-dasharray: 5 7; transition: stroke-opacity .3s; }
 .rt-career.is-on .rt-route--career { stroke-opacity: 1; }
-.rt-route--side { stroke: var(--pink-soft); stroke-width: 2; stroke-dasharray: 2 5; }
 .rt-leader { stroke: rgba(255, 255, 255, .3); stroke-width: 1.2; stroke-dasharray: 3 4; }
 .rt-node circle { fill: var(--bg); stroke: var(--pink); stroke-width: 3; transition: transform .25s, fill .25s; }
 .rt-node--small circle { stroke-width: 2.5; }
@@ -409,13 +408,11 @@ a.pub__title:hover { color: var(--pink-soft); }
 .rt-inset__bg { fill: #0d0d14; }
 .rt-inset__ring { fill: none; stroke: rgba(255, 0, 119, .6); stroke-width: 1.5; }
 .roots__svg .rt-inset__label { font-size: 12px; fill: var(--dim); }
-.js .roots__map .rt-route--roots { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.js .roots__map.is-in .rt-route--roots { animation: rtdraw 1.4s .2s cubic-bezier(.5, 0, .2, 1) forwards; }
-.js .roots__map.is-in .roots__svg > .rt-route--roots { animation-duration: 1.6s; animation-delay: 1.1s; }
-.js .roots__map.is-in .roots__svg > .rt-route--late { animation-delay: 2.5s; }
-@keyframes rtdraw { to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { .js .roots__map .rt-route--roots, .js .roots__map.is-in .rt-route--roots { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; } }
 .roots__map figcaption { margin-top: 10px; font: 12px/1.5 var(--mono); color: var(--dim); }
+.rt-zoom { fill: none; stroke: rgba(255, 0, 119, .6); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.rt-trail__line { fill: none; stroke: url(#rtGrad); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(255, 0, 119, .8)); }
+.rt-trail__head { fill: #fff; filter: drop-shadow(0 0 6px #ff0077); }
+@media (prefers-reduced-motion: reduce) { .rt-trail { display: none; } }
 .rt-badge circle { fill: var(--bg); stroke-width: 2; transition: fill .25s; }
 .rt-badge--roots circle { stroke: var(--pink); }
 .rt-badge--career circle { stroke: var(--cyan); }
@@ -423,22 +420,6 @@ a.pub__title:hover { color: var(--pink-soft); }
 .rt-badge.is-on circle { fill: var(--pink); }
 .rt-badge--career.is-on circle { fill: var(--cyan); }
 .rt-badge--career.is-on text { fill: var(--bg); }
-.js .roots__map .rt-badge { opacity: 0; transition: opacity .5s 2.6s, fill .25s; }
-.js .roots__map.is-in .rt-badge { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .js .roots__map .rt-badge { opacity: 1; transition: none; } }
-.roots__legend {
-  list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); grid-auto-flow: column; gap: 7px 20px;
-  font-size: 13px; line-height: 1.4; color: var(--muted);
-}
-.roots__legend li { display: flex; align-items: flex-start; gap: 9px; transition: color .2s; }
-.roots__legend b { font: 600 12px/1 var(--mono); color: var(--ink); margin-right: 3px; }
-.roots__why { color: var(--dim); }
-.roots__num { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--pink); border-radius: 50%; font: 600 10.5px/1 var(--mono); color: #fff; transition: background .2s; }
-.roots__key--career .roots__num { border-color: var(--cyan); }
-.roots__legend li.is-on { color: #fff; }
-.roots__legend li.is-on .roots__num { background: var(--pink); }
-.roots__legend .roots__key--career.is-on .roots__num { background: var(--cyan); color: var(--bg); }
 .roots__story { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: rt; }
 .roots__story li {
   position: relative; padding: 16px 18px 17px 54px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel);
@@ -509,7 +490,9 @@ a.pub__title:hover { color: var(--pink-soft); }
   .roots__svg text { font-size: 30px; stroke-width: 8px; }
   .rt-node--career text, .rt-node--small text, .roots__svg .rt-inset__label { display: none; }
   .rt-badge__in { transform: scale(1.15); }
-  .roots__legend { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+  .rt-route--roots { stroke-width: 4; }
+  .rt-trail__line { stroke-width: 6; }
+  .rt-trail__head { transform: scale(1.8); }
   .roots__story li { padding-left: 46px; }
   .roots__story li::before { left: 14px; }
   .lightbox figure { max-width: calc(100vw - 24px); }
