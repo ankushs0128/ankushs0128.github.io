@@ -298,6 +298,22 @@
     });
   }
 
+  // Roots: hovering a step lights up its place on the map.
+  var roots = document.querySelector(".roots");
+  if (roots) {
+    var light = function (place) {
+      roots.querySelectorAll("[data-place]").forEach(function (n) {
+        n.classList.toggle("is-on", !!place && n.getAttribute("data-place") === place);
+      });
+    };
+    roots.querySelectorAll(".roots__story li").forEach(function (li) {
+      var on = function () { light(li.getAttribute("data-place")); };
+      li.addEventListener("mouseenter", on);
+      li.addEventListener("focusin", on);
+    });
+    roots.querySelector(".roots__story").addEventListener("mouseleave", function () { light(null); });
+  }
+
   // Hero background: twinkling stars and a drifting network of glowing nodes.
   var canvas = document.querySelector(".hero__net");
   if (canvas && canvas.getContext) {
