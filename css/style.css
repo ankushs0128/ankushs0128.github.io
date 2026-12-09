@@ -535,7 +535,7 @@ a.pub__title:hover { color: var(--pink-soft); }
   .lightbox__nav { top: auto !important; bottom: 18px; transform: none !important; }
   .hero__hello { letter-spacing: .3em; font-size: 12px; }
   .hero__roles { font-size: 11.5px; letter-spacing: .12em; }
-  .hero__social { gap: 26px; bottom: 28px; }
+  .hero__social { gap: clamp(12px, 4.5vw, 26px); bottom: 28px; }
   .btn { padding: 14px 20px; }
   .pub { grid-template-columns: 1fr; gap: 2px; padding-left: 0; }
   .pub__year { padding-left: 0; }
