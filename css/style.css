@@ -89,6 +89,17 @@ p { margin: 0; }
 .hero__roles span:last-child { border-right: 1px solid var(--line-2); }
 .hero__tag { margin-top: 22px; font: 400 clamp(17px, 2vw, 21px)/1.5 var(--display); color: var(--muted); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 40px; }
+.hero__coffee { margin: 22px 0 0; }
+.coffee { position: relative; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font: 12px/1.4 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; text-decoration: none; transition: color .2s; }
+.coffee svg { width: 16px; height: 16px; fill: none; stroke: #ffdd00; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.coffee:hover, .coffee:focus-visible { color: #ffdd00; }
+.coffee__qr { position: absolute; left: calc(100% + 16px); top: -10px; width: max-content; padding: 10px 10px 8px; background: #fff; border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.55); text-align: center; opacity: 0; visibility: hidden; transform: translateX(-6px);
+  transition: opacity .2s, transform .2s, visibility .2s; pointer-events: none; }
+.coffee__qr img { display: block; width: 128px; max-width: none; height: 128px; }
+.coffee__qr small { display: block; margin-top: 6px; color: #444; font: 10px/1.2 var(--mono); letter-spacing: .04em; text-transform: none; }
+@media (hover: hover) { .coffee:hover .coffee__qr, .coffee:focus-visible .coffee__qr { opacity: 1; visibility: visible; transform: none; } }
 .btn {
   display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 2px;
   font: 600 12.5px/1 var(--display); letter-spacing: .2em; text-transform: uppercase; text-decoration: none;
@@ -471,14 +482,6 @@ a.pub__title:hover { color: var(--pink-soft); }
 
 .footer { background: var(--bg); color: var(--dim); font: 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .footer__inner { display: flex; justify-content: space-between; gap: 16px; padding: 26px 0 30px; border-top: 1px solid var(--line); }
-.coffee { position: relative; display: inline-flex; align-items: center; gap: 7px; color: var(--dim); text-decoration: none; transition: color .2s; }
-.coffee svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.coffee:hover, .coffee:focus-visible { color: #ffdd00; }
-.coffee__qr { position: absolute; bottom: calc(100% + 12px); left: 50%; width: max-content; padding: 10px 10px 8px; background: #fff; border-radius: 12px; box-shadow: 0 14px 34px rgba(0,0,0,.55);
-  text-align: center; opacity: 0; visibility: hidden; transform: translate(-50%, 6px); transition: opacity .2s, transform .2s, visibility .2s; pointer-events: none; }
-.coffee__qr img { display: block; width: 128px; max-width: none; height: 128px; }
-.coffee__qr small { display: block; margin-top: 6px; color: #444; font: 10px/1.2 var(--mono); letter-spacing: .04em; text-transform: none; }
-@media (hover: hover) { .coffee:hover .coffee__qr, .coffee:focus-visible .coffee__qr { opacity: 1; visibility: visible; transform: translate(-50%, 0); } }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1040px) {
@@ -538,8 +541,6 @@ a.pub__title:hover { color: var(--pink-soft); }
   .pub__year { padding-left: 0; }
   .contact__list li { grid-template-columns: 1fr; gap: 2px; }
   .search { flex-basis: 100%; }
-  .footer__inner { flex-wrap: wrap; }
-  .coffee { order: 3; flex-basis: 100%; }
 }
 @media print {
   .topbar, .hero__net, .pubtools, .hero__social, .hero__cta, .pub__fig, .gallery, .lightbox, .follow__cta, .coffee { display: none; }
